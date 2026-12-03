@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landmark Residential Construction — thoughtful homes, built with care." />
+  <title>Landmark Residential Construction</title>
+  <style>
+    :root {
+      --navy: #172b3a;
+      --green: #b6c99b;
+      --cream: #f6f4ee;
+      --ink: #263238;
+      --muted: #657176;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.6; background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.1rem; font-weight: 800; letter-spacing: .04em; color: var(--navy); line-height: 1.2; }
+    .brand span { display: block; font-size: .68rem; letter-spacing: .19em; color: #78857b; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: #78945d; }
+    .menu-btn { display: none; border: 0; background: none; font-size: 1.7rem; cursor: pointer; color: var(--navy); }
+    .hero { min-height: 590px; display: flex; align-items: center; color: white; background: linear-gradient(90deg, rgba(13,29,39,.82), rgba(13,29,39,.22)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85') center/cover; }
+    .hero-content { padding: 100px 0; max-width: 680px; }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.06; margin: 18px 0 22px; }
+    .hero p { max-width: 560px; font-size: 1.08rem; color: #edf1ee; }
+    .btn { display: inline-block; margin-top: 30px; padding: 13px 24px; border-radius: 3px; background: var(--green); color: #1e3028; font-weight: 700; border: 0; cursor: pointer; transition: .2s; }
+    .btn:hover { transform: translateY(-2px); background: #c9d8b4; }
+    section { padding: 86px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-heading .eyebrow { color: #81966b; }
+    h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 10px 0 14px; }
+    .section-heading p, .about-copy p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .about-image { min-height: 390px; border-radius: 5px; background: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85') center/cover; }
+    .about-copy p + p { margin-top: 15px; }
+    .stats { display: flex; gap: 36px; margin-top: 28px; flex-wrap: wrap; }
+    .stat strong { display: block; color: var(--navy); font-size: 1.8rem; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .services { background: var(--cream); }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { background: white; padding: 30px 26px; border-radius: 5px; box-shadow: 0 8px 25px rgba(20,40,50,.05); }
+    .card .number { color: #8da476; font-weight: 800; letter-spacing: .1em; }
+    .card h3 { color: var(--navy); font-size: 1.25rem; margin: 12px 0 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project { overflow: hidden; border-radius: 5px; background: var(--cream); }
+    .project img { width: 100%; height: 235px; object-fit: cover; display: block; transition: transform .4s; }
+    .project:hover img { transform: scale(1.04); }
+    .project-info { padding: 19px 20px 22px; }
+    .project-info h3 { color: var(--navy); }
+    .project-info p { color: var(--muted); font-size: .9rem; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-heading p { color: #d0d8d9; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; }
+    .contact-details p { margin: 12px 0; color: #d0d8d9; }
+    form { display: grid; gap: 14px; }
+    input, textarea { width: 100%; padding: 14px 15px; border: 1px solid #52636c; border-radius: 3px; background: #203947; color: white; font: inherit; }
+    input::placeholder, textarea::placeholder { color: #bdc8ca; }
+    textarea { min-height: 125px; resize: vertical; }
+    form .btn { margin-top: 2px; justify-self: start; }
+    #form-message { color: #dce9ce; min-height: 24px; font-size: .92rem; }
+    footer { padding: 24px 0; background: #10212c; color: #c6d0d1; font-size: .86rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; width: 100%; padding: 20px 5%; background: white; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .card-grid, .project-grid { grid-template-columns: 1fr 1fr; }
+      .hero { min-height: 520px; }
+    }
+    @media (max-width: 540px) {
+      section { padding: 65px 0; }
+      .card-grid, .project-grid { grid-template-columns: 1fr; }
+      .about-image { min-height: 280px; }
+      .stats { gap: 22px; }
+      .hero-content { padding: 75px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">LANDMARK <span>RESIDENTIAL CONSTRUCTION</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Our Companies</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Building spaces. Creating futures.</div>
+        <h1>Your vision.<br />Our commitment.</h1>
+        <p>Thoughtfully planned homes, dependable construction, and quality workmanship — bringing your dream home to life, one detail at a time.</p>
+        <a class="btn" href="#contact">Discuss Your Project</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Modern residential home interior"></div>
+        <div class="about-copy">
+          <div class="eyebrow">About Landmark</div>
+          <h2>Homes designed around the way you live.</h2>
+          <p>Landmark Residential Construction is the parent company of a group of specialist companies, focused on practical design, careful planning, and quality execution.</p>
+          <p>From the first conversation to the finishing touches, our approach puts clear communication, thoughtful decisions, and customer confidence first.</p>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>Personal approach</span></div>
+            <div class="stat"><strong>02</strong><span>Quality focused</span></div>
+            <div class="stat"><strong>03</strong><span>Clear communication</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The Landmark group</div>
+          <h2>One group. Three specialist companies.</h2>
+          <p>Landmark Residential Construction is the parent company. Each group company looks after one important stage of your home project.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card"><div class="number">01 / GROUP COMPANY</div><h3>Landmark Designs</h3><p>Our planning and design company. Practical layouts and design coordination shaped around your needs, site, and budget.</p></article>
+          <article class="card"><div class="number">02 / GROUP COMPANY</div><h3>Landmark Builders</h3><p>Our home construction company. Residential building with attention to materials, workmanship, and project progress.</p></article>
+          <article class="card"><div class="number">03 / GROUP COMPANY</div><h3>Landmark Interiors</h3><p>Our renovation and finishing company. Upgrades and finishing details that make your space feel complete.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected work</div>
+          <h2>Ideas for the place you call home.</h2>
+          <p>Sample project cards for the prototype. Replace these with Landmark's real completed projects and photographs.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Contemporary family home" /><div class="project-info"><h3>Contemporary Residence</h3><p>Modern exterior concept · Residential</p></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Bright modern living room" /><div class="project-info"><h3>Warm Family Interior</h3><p>Interior concept · Living space</p></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Modern home with landscaped garden" /><div class="project-info"><h3>Garden Home</h3><p>Residential concept · Outdoor living</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-heading">
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's talk about your project.</h2>
+            <p>Tell us a little about your plans. We'll be happy to discuss the next step.</p>
+          </div>
+          <div class="contact-details">
+            <p><strong>Company:</strong> Landmark Residential Construction</p>
+            <p><strong>Location:</strong> Add your office location</p>
+            <p><strong>Phone:</strong> Add your contact number</p>
+            <p><strong>Email:</strong> Add your business email</p>
+          </div>
+        </div>
+        <form id="contactForm">
+          <input name="name" type="text" placeholder="Your name" required />
+          <input name="email" type="email" placeholder="Email address" required />
+          <input name="phone" type="tel" placeholder="Phone number (optional)" />
+          <textarea name="message" placeholder="Tell us about your project" required></textarea>
+          <button class="btn" type="submit">Send Enquiry</button>
+          <p id="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Landmark Residential Construction</span><span>Prototype website · Group company names are demo placeholders</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = event.currentTarget.elements.name.value.trim();
+      document.getElementById('form-message').textContent =
+        `Thank you, ${name}! This demo form is working locally, but it is not connected to an email or database yet.`;
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
